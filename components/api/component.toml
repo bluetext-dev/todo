@@ -1,0 +1,17 @@
+kind = "online-service"
+
+links.issuer = "auth-curity/jwks"
+
+[interfaces.app]
+kind      = "bluetext-api"
+languages = ["ts"]
+base-path = "/api"
+
+[interfaces.app.profiles.app]
+
+[interfaces.cli]
+kind      = "bluetext-api"
+languages = ["rust"]
+base-path = "/cli"
+
+[interfaces.cli.profiles.cli]

@@ -1,0 +1,12 @@
+[package]
+name    = "couchbase-schema"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bluetext-driver-base      = { workspace = true }
+bluetext-driver-couchbase = { workspace = true }
+serde                     = { version = "1", features = ["derive"] }
+tokio                     = { version = "1", features = ["macros", "rt-multi-thread"] }
+toml                      = "0.8"

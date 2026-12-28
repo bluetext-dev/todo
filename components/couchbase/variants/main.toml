@@ -1,0 +1,31 @@
+kind  = "prebuilt"
+image = "couchbase:community-7.6.2"
+
+serves.data       = { port = 8091, protocol = "http" }
+serves.management = { port = 8091, protocol = "http" }
+
+[management.bootstrap]
+driver   = "couchbase"
+function = "community-bootstrap"
+version  = 2
+
+[management.bootstrap.params]
+services      = ["data", "index", "query"]
+ram-mb        = 512
+index-ram-mb  = 256
+bucket        = "main"
+bucket-ram-mb = 256
+consumers     = "secrets::bundles.consumer"
+node-count    = 1
+node-name     = "couchbase"
+node-domain   = "couchbase-nodes"
+
+[credential-bundles.admin]
+secret-keys  = ["password"]
+literal-keys = { username = "Administrator" }
+generate     = "login-password"
+
+[credential-bundles.consumer]
+secret-keys = ["password"]
+generate    = "login-password"
+per         = "consumer"

@@ -1,0 +1,4 @@
+toolchain = "bun"
+
+[dev-loop]
+port = 5187

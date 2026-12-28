@@ -1,0 +1,22 @@
+[package]
+name    = "cli"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "todo"
+path = "src/main.rs"
+
+[dependencies]
+api_wire               = { path = "../../api/wire" }
+bluetext               = { workspace = true }
+bluetext-loopback-flow = { workspace = true }
+clap                   = { version = "4", features = ["derive"] }
+reqwest                = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+
+[features]
+default               = ["bluetext-unconfigured"]
+bluetext-unconfigured = []
+bluetext-development  = []
+bluetext-production   = []

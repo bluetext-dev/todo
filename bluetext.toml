@@ -1,0 +1,3 @@
+# Project manifest — its presence marks this repo as a bluetext project, and this
+# project is exactly one system, declared at the root.
+name = "todo"

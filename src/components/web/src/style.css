@@ -1,0 +1,133 @@
+/* The colours of the sign-in pages, so that both look like the same app. */
+:root {
+  color-scheme: dark;
+  color: #d4dce8;
+  background: #16202d;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+body {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+header, form, li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+h1 {
+  flex: 1;
+  margin: 0;
+  color: #fff;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: #fff;
+  background: #0f62b8;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1a73d1;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.quiet {
+  color: inherit;
+  background: none;
+  border-color: #2a3f5a;
+}
+
+.quiet:hover {
+  background: #1f2e42;
+}
+
+:focus-visible {
+  outline: 2px solid #4da6ff;
+  outline-offset: 2px;
+}
+
+form {
+  margin-top: 1.5rem;
+}
+
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #6b8bb0;
+  border-radius: 0.5rem;
+  color: #fff;
+  background: #1f2e42;
+}
+
+::placeholder {
+  color: #9fb0c5;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #2a3f5a;
+}
+
+label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  cursor: pointer;
+}
+
+label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+:checked + span {
+  color: #9fb0c5;
+  text-decoration: line-through;
+}
+
+[role="alert"] {
+  color: #ffb4ab;
+}
+
+[role="alert"]:empty {
+  display: none;
+}
+
+/* Said only when something takes longer than a second. */
+.wait {
+  animation: appear 0s 1s both;
+}
+
+@keyframes appear {
+  from { visibility: hidden; }
+}

@@ -1,0 +1,11 @@
+[package]
+name    = "todo_part_state"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bluetext = { workspace = true }
+links    = { workspace = true }
+serde    = { version = "1", features = ["derive"] }
+uuid     = { version = "1", features = ["v7"] }

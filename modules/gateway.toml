@@ -1,0 +1,20 @@
+[source]
+git = "https://github.com/bluetext-dev/gateway.git"
+rev = "9ed0f1242b4fcc1a2fffdf5e69a1d552895a6ef4"
+
+[values]
+introspection-cache-seconds = 30
+
+[routes.proxy.login]
+match      = { k8s-entry-point = "app", paths = ["/apps/token-handler"] }
+middleware = [{ name = "login", client = "$bt{{ value::auth-client }}", scopes = ["openid", "profile"] }]
+
+[routes.proxy.api]
+match      = { k8s-entry-point = "app", paths = ["/api"], headers = { token-handler-version = "1" } }
+to         = "api/app"
+middleware = ["cookie-to-token", "token-to-jwt"]
+
+[routes.proxy.cli]
+match      = { k8s-entry-point = "app", paths = ["/cli"] }
+to         = "api/cli"
+middleware = ["token-to-jwt"]

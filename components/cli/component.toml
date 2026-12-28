@@ -1,0 +1,14 @@
+kind = "installed"
+
+links.api      = "api/cli"
+links.identity = "auth-curity/seat"
+
+[[file-config-contributions.auth-curity.oauth-client]]
+id                = "todo-cli"
+authentication    = "none"
+proof-key         = { required = true, disallowed-methods = ["plain"] }
+redirect-uris     = ["http://127.0.0.1/callback"]
+audience          = "$bt{{ value::auth-client }}"
+scopes            = ["openid", "profile"]
+capabilities      = ["code"]
+refresh-token-ttl = 1209600

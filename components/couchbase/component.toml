@@ -1,0 +1,19 @@
+kind = "online-service"
+
+drivers.couchbase = { kind = "registry", package = "bluetext-driver-couchbase", version = "0.4", path = "platform/drivers/bluetext-driver-couchbase" }
+
+[management]
+bundle = "admin"
+
+[management.api-config]
+code      = "src/components/couchbase/api-config/schema"
+toolchain = "cargo"
+
+[interfaces.data]
+kind                        = "other"
+driver                      = "couchbase"
+serves-api-configured-state = true
+
+[interfaces.data.profiles.data]
+credential-bundle = "consumer"
+restricts         = []

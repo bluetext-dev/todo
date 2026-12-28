@@ -1,0 +1,11 @@
+[package]
+name    = "todo_part_gates"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bluetext          = { workspace = true }
+todo_call_context = { path = "../../call-context" }
+todo_part_logic   = { path = "../logic" }
+todo_part_state   = { path = "../state" }

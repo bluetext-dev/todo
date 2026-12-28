@@ -1,0 +1,19 @@
+[workspace]
+members = [
+    "src/components/*/main",
+    "src/components/couchbase/api-config/schema",
+    "src/models/call-context",
+    "src/models/parts/*",
+    "modules/repos/gateway/src/components/proxy/main",
+]
+exclude  = ["platform"]
+resolver = "3"
+
+[workspace.dependencies]
+bluetext                  = { path = "platform/crates/bluetext" }
+bluetext-driver-base      = { path = "platform/crates/bluetext-driver-base" }
+bluetext-driver-couchbase = { path = "platform/drivers/bluetext-driver-couchbase" }
+bluetext-loopback-flow    = { path = "platform/crates/bluetext-loopback-flow" }
+bluetext-macros           = { path = "platform/crates/bluetext-macros" }
+gateway_proxy_links = { path = "src/components/gateway-proxy/links" }
+links = { package = "todo_systemlinks", path = "src/links" }

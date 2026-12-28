@@ -1,0 +1,23 @@
+[package]
+name    = "api"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bluetext        = { workspace = true }
+bluetext-macros = { workspace = true }
+links           = { package = "api_links", path = "../links" }
+wire            = { package = "api_wire", path = "../wire" }
+tokio           = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+
+todo_call_context = { path = "../../../models/call-context" }
+todo_part_gates   = { path = "../../../models/parts/gates" }
+todo_part_logic   = { path = "../../../models/parts/logic" }
+todo_part_state   = { path = "../../../models/parts/state" }
+
+[features]
+default               = ["bluetext-unconfigured"]
+bluetext-unconfigured = []
+bluetext-development  = []
+bluetext-production   = []

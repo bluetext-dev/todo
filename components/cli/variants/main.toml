@@ -1,0 +1,7 @@
+toolchain  = "cargo"
+install-id = "todo"
+
+platforms.darwin-aarch64 = { builder = "host" }
+
+[dev-loop]
+install-id = "todo-dev"

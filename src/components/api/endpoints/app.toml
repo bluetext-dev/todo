@@ -1,0 +1,31 @@
+caller       = { authenticate = "authenticate_person" }
+auth-refusal = "auth-refusal-wire"
+timeout      = "3s"
+
+[list-todos]
+method   = "GET"
+path     = "/todos"
+response = "todo-list-wire"
+refusal  = "refusal-wire"
+
+[add-todo]
+method   = "POST"
+path     = "/todos"
+request  = "new-todo-wire"
+response = "todo-list-wire"
+refusal  = "refusal-wire"
+
+[set-done]
+method   = "POST"
+path     = "/todos/{id}/done"
+params   = { id = "todo-id" }
+request  = "set-done-wire"
+response = "todo-list-wire"
+refusal  = "refusal-wire"
+
+[remove-todo]
+method   = "DELETE"
+path     = "/todos/{id}"
+params   = { id = "todo-id" }
+response = "todo-list-wire"
+refusal  = "refusal-wire"

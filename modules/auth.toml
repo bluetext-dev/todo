@@ -1,0 +1,29 @@
+[source]
+git = "https://github.com/bluetext-dev/auth.git"
+rev = "a970cc8dbe49ee825d2e5a4a87e00cf84ef16f96"
+
+[[file-config.curity.oauth-client]]
+id                        = "$bt{{ value::auth-client }}"
+authentication            = "secret"
+redirect-uris             = ["$bt{{ config::origin.app }}/"]
+post-logout-redirect-uris = ["$bt{{ config::origin.app }}"]
+audience                  = "$bt{{ value::auth-client }}"
+scopes                    = ["openid", "profile"]
+capabilities              = ["code"]
+refresh-token-ttl         = 1209600
+
+[[file-config.curity.authentication-redirect]]
+origin         = "$bt{{ config::origin.app }}"
+default-logout = true
+
+[[file-config.curity.brand]]
+name       = "Todos"
+logo       = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230f62b8'/%3E%3Cpath d='M7 12.5l3.5 3.5L17 9' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+logo-email = ""
+
+[[file-config.curity.email]]
+sender              = "todos@example.com"
+verify-registration = false
+
+[[file-config.curity.subject]]
+value = "account-id"

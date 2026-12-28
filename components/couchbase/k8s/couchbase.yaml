@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: couchbase
+spec:
+  serviceName: couchbase-nodes
+  replicas: 1
+  selector:
+    matchLabels: { app: couchbase }
+  template:
+    metadata:
+      labels: { app: couchbase }
+    spec:
+      containers:
+        - name: couchbase
+          image: bluetext/injected-at-deploy
+          ports:
+            - { name: data, containerPort: 8091 }
+            - { name: query, containerPort: 8093 }
+          readinessProbe:
+            tcpSocket: { port: 11210 }
+          resources:
+            requests: { cpu: 100m, memory: 1280Mi }
+            limits: { memory: 2Gi }
+          volumeMounts:
+            - { name: data, mountPath: /opt/couchbase/var }
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests: { storage: 8Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: couchbase
+spec:
+  selector: { app: couchbase }
+  ports:
+    - { name: data, port: 8091, targetPort: data }
+    - { name: query, port: 8093, targetPort: query }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: couchbase-nodes
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: { app: couchbase }
+  ports:
+    - { name: data, port: 8091, targetPort: data }
+    - { name: query, port: 8093, targetPort: query }

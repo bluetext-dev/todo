@@ -1,0 +1,7 @@
+/license.json
+/target/
+/bluetext-data/
+/modules/dev-loop.toml
+node_modules/
+dist/
+bluetext.proxy.js

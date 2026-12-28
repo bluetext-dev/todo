@@ -1,0 +1,6 @@
+kind       = "source"
+toolchain  = "cargo"
+base-image = "gcr.io/distroless/cc"
+models     = ["gates"]
+serves.app = { port = 8080 }
+serves.cli = { port = 8081 }

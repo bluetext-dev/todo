@@ -1,0 +1,27 @@
+[todo-id]
+kind = "newtype"
+over = "string"
+
+[todo-wire]
+kind   = "struct"
+fields = { id = "todo-id", title = "string", done = "bool" }
+
+[todo-list-wire]
+kind   = "struct"
+fields = { todos = "[todo-wire]" }
+
+[new-todo-wire]
+kind   = "struct"
+fields = { title = "string" }
+
+[set-done-wire]
+kind   = "struct"
+fields = { done = "bool" }
+
+[refusal-wire]
+kind     = "enum"
+variants = { no-such-todo = "unit", title-empty = "unit" }
+
+[auth-refusal-wire]
+kind     = "enum"
+variants = { not-signed-in = "unit" }
