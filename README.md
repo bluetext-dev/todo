@@ -137,7 +137,8 @@ docker buildx rm bluetext
 docker volume rm bluetext-dev-modules-todo-web bluetext-mc-local-store
 ```
 
-Then delete this folder and `~/.local/bin/todo-dev`. To remove `b` as well, see
+Then delete this folder, the command `~/.local/bin/todo-dev`, and `~/.local/share/todo-dev`, where
+the command keeps its sign-in. To remove `b` as well, see
 [Removing it](https://docs.bluetext.dev/using/install/#removing-it).
 
 ## License
