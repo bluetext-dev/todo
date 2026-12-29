@@ -35,8 +35,8 @@ The second line lets this terminal find `b`, and Rust once it's installed. If a 
 find them, put the line in your shell's profile.
 
 If Git, a C compiler or Docker is missing, the third line tells you how to get it and ends with an
-error. Docker has to be running, and nothing else may use port 80. Run the line again until it
-answers `provided` for all three.
+error. Docker has to be running, with at least 6 GB of memory and 15 GB of free disk, and nothing
+else may use port 80. Run the line again until it answers `provided` for all three.
 
 **2. Get the app:**
 
@@ -78,8 +78,18 @@ b deploy local
 
 The first time takes several minutes, because it downloads the images and compiles everything. It
 ends with `deploy local: succeeded` and gives you the prompt back, and the app keeps running in the
-background. Open **http://localhost:5187** and choose **Sign in**, then **Create account**. Any
-email address will do, and the password needs at least 15 characters.
+background.
+
+The app uses names under `localhost`, such as `id.todo.localhost`. macOS 26 or later and most Linux
+systems find them by themselves. On an older macOS, or if the browser or the command can't find the
+server, add them once:
+
+```sh
+echo '127.0.0.1 id.todo.localhost todo--local--app.todo.localhost todo--local--communication-smtp.todo.localhost' | sudo tee -a /etc/hosts
+```
+
+Open **http://localhost:5187** and choose **Sign in**, then **Create account**. Any email address
+will do, and the password needs at least 15 characters.
 
 No mail leaves your machine. What the app sends, such as the link for a forgotten password, is at
 **http://todo--local--communication-smtp.todo.localhost**.
@@ -92,13 +102,6 @@ todo-dev add "Read the guide"
 todo-dev list
 ```
 
-If the command can't reach the identity server or the app, your Linux doesn't look up names under
-`localhost` by itself. Add the two names once:
-
-```sh
-echo '127.0.0.1 id.todo.localhost todo--local--app.todo.localhost' | sudo tee -a /etc/hosts
-```
-
 ## Change it
 
 Leave it running, change a file and save it. The page updates by itself, and `b` compiles and
@@ -109,7 +112,33 @@ such as a route or a shape, run `b deploy local` again.
 The rules in `src/models` have tests, which need neither the database nor the cluster. `cargo test`
 runs them, and the gateway's own tests with them.
 
-`b undeploy local` stops the app and keeps the todos.
+`b undeploy local` stops the app and keeps the todos, and `b deploy local` starts it again.
+
+After a restart of your machine or of Docker, the app doesn't come back by itself. Restart the
+cluster, and take the app down before you deploy it again. This takes about two minutes and keeps
+the todos too:
+
+```sh
+k3d cluster stop local
+k3d cluster start local
+b undeploy local
+b deploy local
+```
+
+## Remove it
+
+This deletes the app with all its data. Every Bluetext system on your machine runs in the same
+cluster, so it deletes them all:
+
+```sh
+b undeploy local
+k3d cluster delete local
+docker buildx rm bluetext
+docker volume rm bluetext-dev-modules-todo-web bluetext-mc-local-store
+```
+
+Then delete this folder and `~/.local/bin/todo-dev`. To remove `b` as well, see
+[Removing it](https://docs.bluetext.dev/using/install/#removing-it).
 
 ## License
 
