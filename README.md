@@ -34,6 +34,10 @@ b machine install base build systems
 The second line lets this terminal find `b`, and Rust once it's installed. If a new terminal doesn't
 find them, put the line in your shell's profile.
 
+If Git, a C compiler or Docker is missing, the third line tells you how to get it and ends with an
+error. Docker has to be running, and nothing else may use port 80. Run the line again until it
+answers `provided` for all three.
+
 **2. Get the app:**
 
 ```sh
@@ -53,7 +57,8 @@ Save it here as `license.json`, which Git ignores, and store it:
 jq '{License}' license.json | b secret set local todo/auth-curity/main/license/default
 ```
 
-Curity also has a free Community Edition, which covers less. We haven't tested the app with it.
+When the licence expires, get a new one, run the same line again and then `b deploy local`. Curity
+also has a free Community Edition, which covers less. We haven't tested the app with it.
 
 **4. Create the cluster.** You do this once. `b` asks for a key to a private image registry, but
 this app only uses public images, so an empty key is enough:
@@ -71,14 +76,15 @@ b provision local
 b deploy local
 ```
 
-The first time takes a while, because it downloads the images and compiles everything. Then open
-**http://localhost:5187** and choose **Sign in**, then **Create account**. Any email address will
-do, and the password needs at least 15 characters.
+The first time takes several minutes, because it downloads the images and compiles everything. It
+ends with `deploy local: succeeded` and gives you the prompt back, and the app keeps running in the
+background. Open **http://localhost:5187** and choose **Sign in**, then **Create account**. Any
+email address will do, and the password needs at least 15 characters.
 
 No mail leaves your machine. What the app sends, such as the link for a forgotten password, is at
 **http://todo--local--communication-smtp.todo.localhost**.
 
-The same list in the terminal:
+The same list in the terminal, where the command is called `todo-dev` while you develop:
 
 ```sh
 todo-dev login
@@ -96,8 +102,9 @@ echo '127.0.0.1 id.todo.localhost todo--local--app.todo.localhost' | sudo tee -a
 ## Change it
 
 Leave it running, change a file and save it. The page updates by itself, and `b` compiles and
-restarts the api. After a change to a declaration, such as a route or a shape, run `b deploy local`
-again.
+restarts the api. If a change to the api has no effect, look for the compiler's error in
+`~/.local/share/bluetext/deploys/todo--local/logs/supervisor.log`. After a change to a declaration,
+such as a route or a shape, run `b deploy local` again.
 
 The rules in `src/models` have tests, which need neither the database nor the cluster. `cargo test`
 runs them, and the gateway's own tests with them.

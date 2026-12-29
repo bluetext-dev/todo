@@ -51,7 +51,8 @@ pub struct State {
 }
 
 impl State {
-    /// A person's todos, oldest first, a thousand at most.
+    /// A person's todos, oldest first, a thousand at most. An app where people have more would read
+    /// them a page at a time.
     pub async fn todos_of(&self, person: &str) -> Vec<Todo> {
         let theirs = [Term::Equals(field("person").into(), person.into())];
         let store = self.link_clients().store();
