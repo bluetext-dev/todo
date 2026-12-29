@@ -20,8 +20,8 @@ builds step by step. Read that to see why each file is there.
 
 ## Run it
 
-You need a Mac with Apple silicon or a Linux machine, with Git, a C compiler, Docker,
-[Bun](https://bun.sh) and `jq`.
+You need a Mac with Apple silicon or a Linux machine, with Git, a C compiler, Docker and
+[Bun](https://bun.sh).
 
 **1. Install `b`**, the Bluetext command, and let it install Rust, k3d, kubectl and mirrord:
 
@@ -48,17 +48,16 @@ cd todo
 On Linux, change `darwin-aarch64` in `components/cli/variants/main.toml` to your own platform:
 `linux-aarch64` or `linux-x86_64`.
 
-**3. Get a licence for Curity.** The Curity Identity Server is a commercial product and doesn't
-start without a licence file. Its free 14-day trial covers everything in this app: sign up in
-[Curity's developer portal](https://developer.curity.io/free-trial/) and download the licence there.
-Save it here as `license.json`, which Git ignores, and store it:
+**3. Store the licence for Curity.** Sign-in is handled by the Curity Identity Server, a commercial
+product that doesn't start without a licence file. The `auth` module comes with one for development,
+testing and learning. The first line fetches the modules, and the second stores the licence:
 
 ```sh
-jq '{License}' license.json | b secret set local todo/auth-curity/main/license/default
+b module sync
+b secret set local todo/auth-curity/main/license/default < modules/repos/auth/curity-development-license.json
 ```
 
-When the licence expires, get a new one, run the same line again and then `b deploy local`. Curity
-also has a free Community Edition, which covers less. We haven't tested the app with it.
+It expires on 21 February 2027. In production you need a licence of your own from Curity.
 
 **4. Create the cluster.** You do this once. `b` asks for a key to a private image registry, but
 this app only uses public images, so an empty key is enough:

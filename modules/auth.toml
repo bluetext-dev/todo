@@ -1,6 +1,6 @@
 [source]
 git = "https://github.com/bluetext-dev/auth.git"
-rev = "7ce9080299733562109e2b5662620c29bbe70f19"
+rev = "26503b2c1ab602de0be2ae0c87b030616847bac6"
 
 [[file-config.curity.oauth-client]]
 id                        = "$bt{{ value::auth-client }}"
