@@ -45,15 +45,15 @@ On Linux, change `darwin-aarch64` in `components/cli/variants/main.toml` to your
 `linux-aarch64` or `linux-x86_64`.
 
 **3. Get a licence for Curity.** The Curity Identity Server is a commercial product and doesn't
-start without a licence file. You get one from [Curity's developer portal](https://developer.curity.io).
+start without a licence file. Its free 14-day trial covers everything in this app: sign up in
+[Curity's developer portal](https://developer.curity.io/free-trial/) and download the licence there.
 Save it here as `license.json`, which Git ignores, and store it:
 
 ```sh
 jq '{License}' license.json | b secret set local todo/auth-curity/main/license/default
 ```
 
-The licence has to cover multi-factor authentication and SAML, because the `auth` module's
-configuration contains them. We haven't tested it with Curity's free Community Edition.
+Curity also has a free Community Edition, which covers less. We haven't tested the app with it.
 
 **4. Create the cluster.** You do this once. `b` asks for a key to a private image registry, but
 this app only uses public images, so an empty key is enough:
