@@ -27,8 +27,12 @@ You need a Mac with Apple silicon or a Linux machine, with Git, a C compiler, Do
 
 ```sh
 curl -fsSL https://storage.googleapis.com/bluetext-releases/install.sh | sh
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 b machine install base build systems
 ```
+
+The second line lets this terminal find `b`, and Rust once it's installed. If a new terminal doesn't
+find them, put the line in your shell's profile.
 
 **2. Get the app:**
 
