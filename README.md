@@ -95,6 +95,9 @@ Leave it running, change a file and save it. The page updates by itself, and `b`
 restarts the api. After a change to a declaration, such as a route or a shape, run `b deploy local`
 again.
 
+The rules in `src/models` have tests, which need neither the database nor the cluster. `cargo test`
+runs them, and the gateway's own tests with them.
+
 `b undeploy local` stops the app and keeps the todos.
 
 ## License

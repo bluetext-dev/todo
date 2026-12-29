@@ -56,7 +56,27 @@ impl Gates {
     async fn their_own(&self, ctx: &Context, id: &str) -> Result<Found, Refused> {
         let found = self.parts().state().find(id).await;
         found
-            .filter(|found| found.todo.person == ctx.person)
+            .filter(|found| is_theirs(ctx, &found.todo))
             .ok_or(Refused::NoSuchTodo)
+    }
+}
+
+/// A todo belongs to the person who added it, and to nobody else.
+fn is_theirs(ctx: &Context, todo: &Todo) -> bool {
+    todo.person == ctx.person
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn nobody_reaches_the_todo_of_somebody_else() {
+        let caller = |person: &str| Context {
+            person: person.to_string(),
+        };
+        let todo = Todo::new("ada", "Buy milk");
+        assert!(is_theirs(&caller("ada"), &todo));
+        assert!(!is_theirs(&caller("eve"), &todo));
     }
 }
