@@ -5,13 +5,13 @@ environments = ["development", "production"]
 auth-client = "todo-web"
 
 [platform]
-version = "0.2.68"
-rev     = "388410c9bd4be7101874b1b95a6fe7eff2915d9f"
+version = "0.2.69"
+rev     = "f0bfb3f15ff05cac08a60f4ba59a419cc124ff08"
 
 [platform.digests]
-darwin-aarch64 = "bc24f7973e759ce1ba1e302832487287b507c95746f1a9b9eec787f6d750d18f"
-linux-aarch64  = "757eaa1a4c54baf92724e1570704b62f94d4783dd28d00e2e5751602014b4fcc"
-linux-x86_64   = "3660a236cd08dd3bf17294cc957a4fe4673eb9e613781f49c5acc5dd910e4904"
+darwin-aarch64 = "35334c3adf9cebd80736da3f3bc9e8f3a57e7ace49b52b6d4a7f7392338612ae"
+linux-aarch64  = "30659b3a99bceb7cba3b15c19f790c3790d51f372bd8e8d819c2fcb3746d6a86"
+linux-x86_64   = "0cc96432c1adb8b32cb34ab83ac406c9c711e89a4e033cf05d5269ab767f3646"
 
 [deploy-configs.local]
 environment    = "development"
