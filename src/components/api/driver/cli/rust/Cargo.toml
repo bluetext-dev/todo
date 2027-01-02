@@ -8,12 +8,12 @@ publish = false
 
 [dependencies]
 # The driver-facing member of the core family, and the whole of what a driver
-# takes from the platform.
-bluetext-driver-base = { path = "../../../../../../platform/crates/bluetext-driver-base" }
+# takes from the platform: its `http` is the client, and the TLS it speaks.
+bluetext-driver-base = { path = "../../../../../../platform/crates/bluetext-driver-base", features = ["http"] }
 # The producer's declared shapes, under the fixed name every consumer writes.
 # `api` generates it from its `shapes/`.
 wire = { package = "api_wire", path = "../../../wire" }
-reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream"] }
 futures-util = { version = "0.3", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

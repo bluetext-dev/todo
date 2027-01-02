@@ -60,7 +60,7 @@ pub mod bluetext {
             c.port,
             c.base_path.trim_end_matches('/')
         );
-        let http = ::reqwest::Client::builder()
+        let http = ::bluetext_driver_base::http::client()
             // **Redirects are never followed**, which is what makes `Redirected` a kind: a
             // call to a declared endpoint is not a navigation, so a `3xx` is something in
             // front of the producer wanting the caller elsewhere
